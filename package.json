@@ -1,0 +1,39 @@
+{
+  "name": "code-complexity",
+  "version": "1.0.0",
+  "description": "Find your most complex files. Cyclomatic complexity, nesting, function length. Zero deps.",
+  "type": "module",
+  "bin": {
+    "code-complexity": "./index.js",
+    "ccx": "./index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "nodejs",
+    "zero-dependencies",
+    "complexity",
+    "refactoring",
+    "code-quality",
+    "cyclomatic-complexity",
+    "static-analysis",
+    "metrics"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCirv/code-complexity.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NickCirv/code-complexity/issues"
+  },
+  "homepage": "https://github.com/NickCirv/code-complexity#readme",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
