@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # code-complexity
 
 > Find your most complex files. Cyclomatic complexity, nesting, function length. Zero deps.
