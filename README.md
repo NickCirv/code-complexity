@@ -1,55 +1,70 @@
-<div align="center">
+![Nicholas Ashkar — code-complexity](assets/nicholas-ashkar/banner.png)
 
 # code-complexity
 
-**Instantly spot your most complex files — cyclomatic complexity, nesting depth, and function length. Zero dependencies.**
+Estimates code complexity from source text to highlight files worth reviewing.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?labelColor=0B0A09)](LICENSE)
-[![dependencies](https://img.shields.io/badge/dependencies-zero-blue?labelColor=0B0A09)](package.json)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen?labelColor=0B0A09)](https://nodejs.org)
 
-</div>
 
-## Install
+<a id="usage"></a>
 
-```bash
-# Run without installing
-npx github:NickCirv/code-complexity [path] [options]
-
-# Or install globally
-npm install -g github:NickCirv/code-complexity
-```
-
-## Usage
-
-```bash
-# Analyze current directory (alias: ccx)
-ccx
-
-# Analyze a specific folder, show top 20, JSON output
-ccx src/ --top 20 --format json
-
-# Only flag high-complexity files (CI-friendly)
-ccx --threshold 15
-```
-
-| Flag | Description |
-|---|---|
-| `--top <n>` | Show top N files (default: 10) |
-| `--metric <name>` | Rank by: `complexity` \| `nesting` \| `length` \| `all` (default: `complexity`) |
-| `--format <fmt>` | Output: `table` \| `json` (default: `table`) |
-| `--threshold <n>` | Only show files with complexity above N |
-| `--files <globs>` | Comma-separated filename filters (e.g. `**/*.ts`) |
-| `--ignore <dirs>` | Dirs to skip (default: `node_modules,dist,coverage,.git,build,out,.next,.nuxt`) |
+<a id="analyze-current-directory-alias-ccx"></a>
 
 ## What it does
 
-Scans `.js`, `.ts`, `.jsx`, `.tsx`, `.mjs`, `.cjs` files and reports cyclomatic complexity (every `if`, `for`, `&&`, `?.` etc. adds +1), maximum nesting depth, and longest function length. It uses a fast regex-based tokenizer — no AST, no Babel, no dependencies — so it runs in seconds even on large codebases.
+- File discovery and exclusions.
+- Estimated complexity and nesting.
+- Function metrics.
+- Saved comparisons.
 
-After each run a `.ccx-history.json` file is written so subsequent runs can show whether complexity has improved or worsened. Add it to `.gitignore` or commit it to track trends over time.
 
-Grades: **A** 1–5 · **B** 6–10 · **C** 11–15 · **D** 16–20 · **F** 21+
 
----
 
-<sub>Zero dependencies · Node ≥18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+<a id="install"></a>
+
+<a id="run-without-installing"></a>
+
+<a id="or-install-globally"></a>
+
+## Quickstart
+
+Prerequisites: Node.js `>=20` and npm. The checkout below pins the source used for this documentation.
+
+```sh
+git clone https://github.com/NickCirv/code-complexity.git
+cd code-complexity
+git checkout f1568fdef321aa6905423ffb4d3f38257472664c
+node index.js .
+```
+
+**Expected behavior (illustrative, not captured):** Prints file-level estimates for the current directory.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+Cyclomatic complexity, nesting and function lengths are text-based approximations, not language-parser results. History writing can create a local trend file. Scores do not establish maintainability by themselves.
+
+
+
+<a id="analyze-a-specific-folder-show-top-20-json-output"></a>
+
+<a id="only-flag-high-complexity-files-ci-friendly"></a>
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node --test
+```
+
+The captured suite is a smoke check, not end-to-end behavior coverage. Examples include “entry is valid JavaScript”. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
